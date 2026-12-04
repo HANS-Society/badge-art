@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Visitor: a compass">
+  <!-- The Visitor icon, still, drawn by HANS. No task changes this file: site/art/residency/visitor.svg brings it to
+       life. -->
+  <!-- the ring, with four short marks inside it -->
+  <g id="ring" fill="none" stroke="#CFE3FF" stroke-linecap="round">
+    <circle cx="24" cy="24" r="16.5" stroke-width="3"/>
+    <path d="M24 9v2.5M39 24h-2.5M24 39v-2.5M9 24h2.5" stroke-width="2" stroke-opacity=".6"/>
+  </g>
+  <!-- the needle, turned 25 degrees: north half in ice, south half in blue, and its pin; it turns about (24, 24) -->
+  <g id="needle">
+    <path d="M28.86 13.58L27.63 25.69L20.37 22.31Z" fill="#EAF3FF"/>
+    <path d="M19.14 34.42L20.37 22.31L27.63 25.69Z" fill="#62A0FF"/>
+    <circle cx="24" cy="24" r="1.6" fill="#071027"/>
+  </g>
+</svg>

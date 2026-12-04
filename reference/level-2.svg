@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Level 2: two of three chevrons lit"
+  fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Level 2, still, drawn by HANS. No task changes this file: site/art/levels/level-2.svg brings it to life, and the
+       three other levels are the same drawing with the lowest n lit (SPEC.md I4). -->
+  <!-- three chevrons pointing up, bottom to top; lit in ice, dim in faint blue -->
+  <path id="step-1" d="M11 38.5L24 29.5L37 38.5" stroke="#EAF3FF"/>
+  <path id="step-2" d="M11 28.5L24 19.5L37 28.5" stroke="#EAF3FF"/>
+  <path id="step-3" d="M11 18.5L24 9.5L37 18.5" stroke="#94C3FF" stroke-opacity=".3"/>
+</svg>

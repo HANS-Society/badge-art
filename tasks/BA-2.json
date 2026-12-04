@@ -1,0 +1,21 @@
+{
+  "key": "BA-2",
+  "kind": "build",
+  "title": "Six badges: marks, ranks and honours",
+  "ubai": 49636,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/art/badges/top-marks.svg",
+    "site/art/badges/guardian.svg",
+    "site/art/badges/pioneer.svg",
+    "site/art/badges/factory-top-3.svg",
+    "site/art/badges/society-top-3.svg",
+    "site/art/badges/hub-voice.svg",
+    "tests/unit/badges-b.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/badges-b.test.mjs"
+  ]
+}

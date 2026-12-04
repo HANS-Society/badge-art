@@ -1,0 +1,21 @@
+{
+  "key": "BA-1",
+  "kind": "build",
+  "title": "Six badges: firsts and counts",
+  "ubai": 49637,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/art/badges/first-task.svg",
+    "site/art/badges/first-bug.svg",
+    "site/art/badges/builder.svg",
+    "site/art/badges/bug-hunter.svg",
+    "site/art/badges/all-rounder.svg",
+    "site/art/badges/on-a-roll.svg",
+    "tests/unit/badges-a.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/badges-a.test.mjs"
+  ]
+}

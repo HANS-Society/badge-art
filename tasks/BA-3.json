@@ -1,0 +1,24 @@
+{
+  "key": "BA-3",
+  "kind": "build",
+  "title": "Level and residency icons",
+  "ubai": 37227,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/art/levels/level-0.svg",
+    "site/art/levels/level-1.svg",
+    "site/art/levels/level-2.svg",
+    "site/art/levels/level-3.svg",
+    "site/art/residency/visitor.svg",
+    "site/art/residency/temp.svg",
+    "site/art/residency/permanent.svg",
+    "site/art/residency/citizen.svg",
+    "site/art/residency/founder.svg",
+    "tests/unit/icons.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/icons.test.mjs"
+  ]
+}

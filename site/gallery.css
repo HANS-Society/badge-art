@@ -1,0 +1,79 @@
+/* The gallery's look: the tokens and the liquid glass of the brand kit (assets/brand/v2/hans.css), as the Explore
+   map takes them, and the gallery's own layout. No task changes this file. */
+
+/* ---------- tokens and base (from the brand kit) ---------- */
+:root{color-scheme:dark;--paper:#f2f5fc;
+  --hv-paper:#EEF4FF;--hv-ice:#CFE3FF;--hv-ice2:#EAF3FF;--hv-sky:#94C3FF;--hv-muted:#B3C4E2;--hv-navy2:#0C1A3D;
+  --hv-glass:rgba(10,22,52,.42);--hv-glass-hi:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015));
+  --hv-display:'Unbounded',sans-serif;--hv-body:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--paper);font-family:var(--hv-body);font-size:15px;
+  background:radial-gradient(120% 70% at 50% -10%,#0C1A3D,#071027 55%,#02050D) fixed,#080e19}
+img{-webkit-user-select:none;user-select:none}
+
+/* liquid glass (the brand kit's, without the refraction) */
+:where(.hv-glass){position:relative;isolation:isolate}
+.hv-glass{border-radius:var(--r,999px);background:var(--hv-glass-hi),var(--hv-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);
+  backdrop-filter:blur(16px) saturate(1.7) brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(235,244,255,.24),inset 0 -1px 0 rgba(235,244,255,.05),
+    inset 0 0 24px rgba(120,170,255,.07),0 18px 40px -22px rgba(0,0,0,.8)}
+.hv-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--spec,210deg),rgba(255,255,255,.6),rgba(150,195,255,.14) 22%,
+    rgba(200,225,255,.38) 42%,rgba(255,255,255,.06) 60%,rgba(150,195,255,.45) 84%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask-composite:exclude}
+.hv-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.12),rgba(255,255,255,0) 62%)}
+.hv-glass>*{position:relative;z-index:3}
+
+/* ---------- the page ---------- */
+.ga-head{max-width:1240px;margin:0 auto;padding:56px 24px 8px}
+.ga-eyebrow{margin:0;font:600 11px/1.35 var(--hv-body);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--hv-sky)}
+.ga-head h1{margin:10px 0 0;font:600 34px/1.1 var(--hv-display);letter-spacing:-.035em;color:#fff}
+.ga-count{margin:12px 0 0;color:var(--hv-muted)}
+.ga-main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
+.ga-sec h2{margin:44px 0 18px;font:600 20px/1.2 var(--hv-display);letter-spacing:-.03em;color:#fff}
+
+/* a badge: its words, then its sizes earned and locked, then its tiers */
+.ga-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.ga-badge{--r:28px;padding:20px 20px 16px}
+.ga-badge-head h3{margin:0;font:600 17px/1.2 var(--hv-display);letter-spacing:-.03em;color:#fff}
+.ga-badge-head p{margin:6px 0 0;color:var(--hv-muted);font-size:14px;line-height:1.45}
+.ga-row{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+.ga-label{width:52px;flex:none;align-self:center;font:600 10.5px/1.2 var(--hv-body);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--hv-sky)}
+.ga-fig{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.ga-fig img{display:block}
+.ga-fig figcaption{font-size:11.5px;color:var(--hv-muted);font-variant-numeric:tabular-nums}
+/* locked: the same picture, grey and dim (motion cannot be paused through <img>) */
+.ga-fig.is-locked img{filter:grayscale(1) brightness(.8);opacity:.4}
+
+/* the tier pips the page draws under a badge */
+.ga-pips{display:flex;gap:5px}
+.ga-pips i{width:6px;height:6px;border-radius:50%;background:rgba(148,195,255,.22)}
+.ga-pips i.on{background:var(--hv-ice2);box-shadow:0 0 8px rgba(98,160,255,.85)}
+
+/* an icon beside its words, on a glass chip, as a passport shows it */
+.ga-icons{display:flex;flex-direction:column;gap:12px}
+.ga-icon{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ga-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;font-size:14px;font-weight:500;
+  color:var(--hv-paper);white-space:nowrap}
+.ga-chip-lg{gap:12px;padding:8px 20px 8px 10px;font:600 16px/1.2 var(--hv-display);letter-spacing:-.02em}
+.ga-chip img{display:block}
+.ga-ring{display:block;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(148,195,255,.35)}
+.ga-chip-lg .ga-ring{width:40px;height:40px}
+
+/* a picture the browser cannot show */
+.ga-tag{display:none;margin-top:10px;width:max-content;padding:3px 9px;border-radius:999px;font-size:11.5px;
+  color:var(--hv-ice);border:1px dashed rgba(148,195,255,.45)}
+.ga-icon .ga-tag{margin-top:0}
+.is-unshown .ga-tag{display:inline-block}
+
+@media (max-width:460px){
+  .ga-head{padding:40px 18px 4px}
+  .ga-main{padding:0 18px 64px}
+  .ga-row{flex-wrap:wrap;gap:10px}
+  .ga-label{width:100%}
+}
