@@ -1,0 +1,119 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "badge-art",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "hans-society.github.io",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/badges-a.test.mjs": {
+      "tests": 31,
+      "sha256": "a6b2fbcbbf59c001ac7668294d912f3f2023b0a809d8d147f5e40722079d9a69"
+    },
+    "tests/public/badges-b.test.mjs": {
+      "tests": 30,
+      "sha256": "c5c796b8814203c6bf4c668d3779342cff2669d345cfbb0b8e94989292ab1c36"
+    },
+    "tests/public/icons.test.mjs": {
+      "tests": 38,
+      "sha256": "dcda366f1e9327aca061657afe134af2dc86670d41f2e675a199377cf150c766"
+    }
+  },
+  "tasks": {
+    "BA-1": {
+      "kind": "build",
+      "paths": [
+        "site/art/badges/first-task.svg",
+        "site/art/badges/first-bug.svg",
+        "site/art/badges/builder.svg",
+        "site/art/badges/bug-hunter.svg",
+        "site/art/badges/all-rounder.svg",
+        "site/art/badges/on-a-roll.svg",
+        "tests/unit/badges-a.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/badges-a.test.mjs"
+      ]
+    },
+    "BA-2": {
+      "kind": "build",
+      "paths": [
+        "site/art/badges/top-marks.svg",
+        "site/art/badges/guardian.svg",
+        "site/art/badges/pioneer.svg",
+        "site/art/badges/factory-top-3.svg",
+        "site/art/badges/society-top-3.svg",
+        "site/art/badges/hub-voice.svg",
+        "tests/unit/badges-b.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/badges-b.test.mjs"
+      ]
+    },
+    "BA-3": {
+      "kind": "build",
+      "paths": [
+        "site/art/levels/level-0.svg",
+        "site/art/levels/level-1.svg",
+        "site/art/levels/level-2.svg",
+        "site/art/levels/level-3.svg",
+        "site/art/residency/visitor.svg",
+        "site/art/residency/temp.svg",
+        "site/art/residency/permanent.svg",
+        "site/art/residency/citizen.svg",
+        "site/art/residency/founder.svg",
+        "tests/unit/icons.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/icons.test.mjs"
+      ]
+    },
+    "BA-A1": {
+      "kind": "attack",
+      "target": "BA-1"
+    },
+    "BA-A2": {
+      "kind": "attack",
+      "target": "BA-2"
+    },
+    "BA-A3": {
+      "kind": "attack",
+      "target": "BA-3"
+    },
+    "BA-V1": {
+      "kind": "verify"
+    }
+  }
+}
