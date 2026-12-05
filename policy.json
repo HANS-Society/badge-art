@@ -135,6 +135,27 @@
           "sha256": "eabca957bc521bf1c29c96fc1e019b926a37ec712912bdb0d53d5081fc23e90a"
         }
       }
+    },
+    "BA-F2": {
+      "kind": "fix",
+      "target": "BA-1",
+      "finding": "BA-A1-1",
+      "paths": [
+        "site/art/badges/first-task.svg",
+        "site/art/badges/first-bug.svg",
+        "site/art/badges/builder.svg",
+        "site/art/badges/bug-hunter.svg",
+        "site/art/badges/all-rounder.svg",
+        "site/art/badges/on-a-roll.svg",
+        "tests/unit/badges-a.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/BA-1/BA-A1-1.test.mjs": {
+          "tests": null,
+          "sha256": "0915a4dab51d308376dd6a4dc244ed43bff5a873bff2b77423120779c95429b4"
+        }
+      }
     }
   }
 }
