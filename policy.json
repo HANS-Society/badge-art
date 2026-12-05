@@ -114,6 +114,27 @@
     },
     "BA-V1": {
       "kind": "verify"
+    },
+    "BA-F1": {
+      "kind": "fix",
+      "target": "BA-2",
+      "finding": "BA-A2-1",
+      "paths": [
+        "site/art/badges/top-marks.svg",
+        "site/art/badges/guardian.svg",
+        "site/art/badges/pioneer.svg",
+        "site/art/badges/factory-top-3.svg",
+        "site/art/badges/society-top-3.svg",
+        "site/art/badges/hub-voice.svg",
+        "tests/unit/badges-b.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/BA-2/BA-A2-1.test.mjs": {
+          "tests": null,
+          "sha256": "eabca957bc521bf1c29c96fc1e019b926a37ec712912bdb0d53d5081fc23e90a"
+        }
+      }
     }
   }
 }
