@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { animations, blocks, byId, colour, declarations, parsed, read, sheet, styles, time } from '../../public/svg.mjs';
+import {
+  animations, blocks, byId, colour, declarations, parsed, read, sheet, styles, time,
+} from '../../public/svg.mjs';
 
 const ids = ['step-1', 'step-2', 'step-3'];
 const reference = parsed('reference/level-2.svg', read('reference/level-2.svg'));
