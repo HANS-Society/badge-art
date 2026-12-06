@@ -8,13 +8,23 @@
       22% { transform: translate(80px, 80px); opacity: 0; }
       23% { transform: translate(0, 0); opacity: 0; }
     }
-    #first-task-check { animation: draw-check 6s ease-in-out infinite; }
-    @keyframes draw-check {
-      0%, 34%, 63%, 100% { stroke-dasharray: 32 40; stroke-dashoffset: 0; }
-      46% { stroke-dasharray: 32 40; stroke-dashoffset: 34; }
+    #first-task-check { animation: first-task-clear 6s ease-in-out infinite; }
+    @keyframes first-task-clear {
+      0%, 34%, 52%, 100% { stroke-opacity: 1; }
+      37%, 50% { stroke-opacity: 0; }
+    }
+    .first-task-ink { animation: first-task-ink 6s ease-in-out infinite; }
+    .first-task-ink-2 { animation-delay: .12s; }
+    .first-task-ink-3 { animation-delay: .24s; }
+    .first-task-ink-4 { animation-delay: .36s; }
+    .first-task-ink-5 { animation-delay: .48s; }
+    .first-task-ink-6 { animation-delay: .6s; }
+    @keyframes first-task-ink {
+      0%, 37%, 54%, 100% { stroke-opacity: 0; }
+      40%, 52% { stroke-opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #sheen path, #first-task-check { animation: none; }
+      #sheen path, #first-task-check, .first-task-ink { animation: none; }
     }
   </style>
   <defs>
@@ -64,5 +74,17 @@
   <g id="glyph" fill="none" stroke="#EAF3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <rect id="first-task-tile" x="40" y="40" width="40" height="40" rx="10" fill="#62A0FF" fill-opacity=".2"/>
     <path id="first-task-check" d="M49.5 61l7 7 14-15.5"/>
+    <path class="first-task-ink" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-opacity="0"/>
+    <path class="first-task-ink first-task-ink-2" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-dashoffset="-5" stroke-opacity="0"/>
+    <path class="first-task-ink first-task-ink-3" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-dashoffset="-10" stroke-opacity="0"/>
+    <path class="first-task-ink first-task-ink-4" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-dashoffset="-15" stroke-opacity="0"/>
+    <path class="first-task-ink first-task-ink-5" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-dashoffset="-20" stroke-opacity="0"/>
+    <path class="first-task-ink first-task-ink-6" d="M49.5 61l7 7 14-15.5" pathLength="30" stroke-dasharray="5 60"
+      stroke-dashoffset="-25" stroke-opacity="0"/>
   </g>
 </svg>

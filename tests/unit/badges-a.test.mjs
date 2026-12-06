@@ -120,3 +120,45 @@ test('all-rounder ring dash ends stay within eight units of a resting end throug
   }
   assert.ok(checked > 0, 'no animated dashed ring was checked');
 });
+
+// M2: the first-task check draws itself without a moving end. Pieces of it light in turn in place; no dash
+// pattern, offset, path or transform of the glyph changes, so no round end leaves where it rests.
+test('first-task draws its check in place and shows it whole at rest', () => {
+  const path = 'site/art/badges/first-task.svg';
+  const text = read(path);
+  const { elements } = parsed(path, text);
+  const glyph = byId(elements).get('glyph');
+  const css = sheet(styles(text));
+  const moving = new Set(['transform', 'translate', 'offset-distance', 'stroke-dashoffset', 'stroke-dasharray', 'd']);
+  let animated = 0;
+  for (const element of elements.filter(part => part === glyph || within(part, glyph))) {
+    const attrs = element.attributes;
+    const selectors = (attrs.get('class') ?? '').split(/\s+/).filter(Boolean).map(name => '.' + name);
+    if (attrs.has('id')) selectors.push('#' + attrs.get('id'));
+    const decls = css.rules.filter(rule => rule.selectors.some(selector => selectors.includes(selector)))
+      .flatMap(rule => rule.decls);
+    for (const animation of animations(decls)) {
+      animated += 1;
+      const frames = css.frames.filter(frame => frame.selectors[0].split(' ')[1] === animation.name);
+      assert.ok(frames.length > 0, 'no keyframes for ' + animation.name);
+      for (const [key] of frames.flatMap(frame => frame.decls)) {
+        assert.ok(!moving.has(key), animation.name + ' moves the glyph with ' + key);
+      }
+    }
+  }
+  assert.ok(animated > 0, 'the first-task glyph has no move');
+  // At rest (the first and last frames, and with motion off) the check is drawn whole and at full strength.
+  const check = byId(elements).get('first-task-check');
+  for (const key of ['stroke-dasharray', 'stroke-dashoffset', 'opacity', 'stroke-opacity', 'pathLength']) {
+    assert.equal(check.attributes.has(key), false, 'the resting check sets ' + key);
+  }
+  const rule = css.rules.find(item => item.selectors.includes('#first-task-check'));
+  const [animation] = animations(rule.decls);
+  for (const frame of css.frames.filter(item => item.selectors[0].split(' ')[1] === animation.name)) {
+    const stops = [frame.selectors[0].split(' ')[2], ...frame.selectors.slice(1)];
+    if (!stops.some(stop => ['0%', '100%', 'from', 'to'].includes(stop))) continue;
+    for (const [key, value] of frame.decls) {
+      if (/opacity/.test(key)) assert.equal(Number(value), 1, 'the check is faded at rest');
+    }
+  }
+});
