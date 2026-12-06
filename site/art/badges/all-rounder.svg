@@ -61,7 +61,7 @@
       L56.75 13.88A6.5 6.5 0 0 1 63.25 13.88Z" stroke="#CFE3FF" stroke-opacity=".14"/>
   </g>
   <g id="glyph" fill="none" stroke="#EAF3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle id="all-rounder-ring" cx="60" cy="60" r="21.5" pathLength="120" stroke-dasharray="34 6"/>
+    <circle id="all-rounder-ring" cx="60" cy="60" r="21.5" pathLength="120" stroke-dasharray="13 7"/>
     <path d="M48 53l6-3 6 3v7l-6 3-6-3Z" fill="#62A0FF" fill-opacity=".25"/>
     <path d="M48 53l6 3 6-3m-6 3v7"/>
     <path d="M69 49l-6 9h5l-2 7 8-11h-5Z"/>
