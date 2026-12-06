@@ -180,6 +180,27 @@
     },
     "BA-V2": {
       "kind": "verify"
+    },
+    "BA-F4": {
+      "kind": "fix",
+      "target": "BA-1",
+      "finding": "BA-V2-1",
+      "paths": [
+        "site/art/badges/first-task.svg",
+        "site/art/badges/first-bug.svg",
+        "site/art/badges/builder.svg",
+        "site/art/badges/bug-hunter.svg",
+        "site/art/badges/all-rounder.svg",
+        "site/art/badges/on-a-roll.svg",
+        "tests/unit/badges-a.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/BA-V2/BA-V2-1.test.mjs": {
+          "tests": null,
+          "sha256": "e0d712bbe1c117aed202216fc34b75c5138e95982494b712bf33a077b22972ec"
+        }
+      }
     }
   }
 }
