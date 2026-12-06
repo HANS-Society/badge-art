@@ -18,8 +18,8 @@ loop, all with `ease-in-out`:
 So the first sixth of the check is fully seen at 2.04 s, fully gone at 2.22 s and fully seen again at 2.40 s. With the
 `ease-in-out` curve it is under 0.35 opacity from 2.146 s to 2.294 s, for 148 ms. The second sixth is under 0.35 for
 268 ms and the third for 388 ms: three of the six parts fade under 0.35 and back within half a second (the fourth
-takes 508 ms, the fifth 628 ms, the sixth 748 ms). Before BA-F3 the check retracted and redrew without fading, so this
-clause held.
+takes 508 ms, the fifth 628 ms, the sixth 748 ms). Before BA-F3 the check retracted and redrew with no fade, and the
+test passes on that version of the file.
 
 The test reads the file's own style sheet: every path in `glyph` with the check's `d`, the stretch of the check each
 one draws (`pathLength`, `stroke-dasharray`, `stroke-dashoffset`), and each one's `stroke-opacity` and `opacity` over
