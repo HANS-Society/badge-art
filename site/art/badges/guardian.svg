@@ -9,9 +9,14 @@
       23% { transform: translate(0, 0); opacity: 0; }
     }
     .guardian-glint { animation: guardian-glint 6s ease-in-out infinite; }
+    .guardian-glint-2 { animation-delay: .24s; }
+    .guardian-glint-3 { animation-delay: .48s; }
+    .guardian-glint-4 { animation-delay: .72s; }
+    .guardian-glint-5 { animation-delay: .96s; }
     @keyframes guardian-glint {
-      0%, 34% { stroke-dashoffset: 7; }
-      64%, 100% { stroke-dashoffset: -40; }
+      0%, 34% { stroke-opacity: 0; }
+      38% { stroke-opacity: 1; }
+      44%, 100% { stroke-opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       #sheen path, .guardian-glint { animation: none; }
@@ -65,8 +70,16 @@
     <path d="M60 39q8 5.5 18 7v12c0 10-7 17.5-18 23-11-5.5-18-13-18-23V46q10-1.5 18-7Z"
       fill="#62A0FF" fill-opacity=".25"/>
     <path d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" stroke-opacity=".23"/>
-    <path class="guardian-glint" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6"
-      stroke-dasharray="5 42" stroke-dashoffset="7"/>
+    <path class="guardian-glint" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" pathLength="30"
+      stroke-dasharray="4.5 60" stroke-dashoffset="-.75" stroke-opacity="0"/>
+    <path class="guardian-glint guardian-glint-2" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" pathLength="30"
+      stroke-dasharray="4.5 60" stroke-dashoffset="-6.75" stroke-opacity="0"/>
+    <path class="guardian-glint guardian-glint-3" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" pathLength="30"
+      stroke-dasharray="4.5 60" stroke-dashoffset="-12.75" stroke-opacity="0"/>
+    <path class="guardian-glint guardian-glint-4" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" pathLength="30"
+      stroke-dasharray="4.5 60" stroke-dashoffset="-18.75" stroke-opacity="0"/>
+    <path class="guardian-glint guardian-glint-5" d="M46.5 51.5q7.1-1.7 13.5-5.6 6.4 3.9 13.5 5.6" pathLength="30"
+      stroke-dasharray="4.5 60" stroke-dashoffset="-24.75" stroke-opacity="0"/>
     <path d="M57.9 61.5a4.7 4.7 0 1 1 4.2 0l1.3 6.9h-6.8Z"/>
   </g>
 </svg>
