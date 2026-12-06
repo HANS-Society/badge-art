@@ -78,3 +78,45 @@ test('reduced motion stops each animated selector at the same specificity', () =
     }
   }
 });
+
+// M2: a dashed ring may only seem to turn. Follow every round dash end through the whole sweep and require it to
+// stay within eight units of some resting dash end, since the dashes look alike.
+test('all-rounder ring dash ends stay within eight units of a resting end throughout the sweep', () => {
+  const path = 'site/art/badges/all-rounder.svg';
+  const text = read(path);
+  const { elements } = parsed(path, text);
+  const glyph = byId(elements).get('glyph');
+  const css = sheet(styles(text));
+  let checked = 0;
+  for (const element of elements.filter(item => item.name === 'circle' && within(item, glyph))) {
+    const attrs = element.attributes;
+    const pattern = (attrs.get('stroke-dasharray') ?? '').split(/[ ,]+/).filter(Boolean).map(Number);
+    if (pattern.length !== 2) continue;
+    const [dash, gap] = pattern;
+    const period = dash + gap;
+    const radius = Number(attrs.get('r'));
+    const length = Number(attrs.get('pathLength') ?? 2 * Math.PI * radius);
+    const rest = Number(attrs.get('stroke-dashoffset') ?? 0);
+    const selector = '#' + attrs.get('id');
+    const rules = css.rules.filter(rule => rule.selectors.includes(selector));
+    const names = new Set(rules.flatMap(rule => animations(rule.decls)).map(animation => animation.name));
+    const offsets = css.frames.filter(frame => names.has(frame.selectors[0].split(' ')[1]))
+      .map(frame => new Map(frame.decls).get('stroke-dashoffset')).filter(value => value !== undefined).map(Number);
+    if (!offsets.length) continue;
+    const low = Math.min(rest, ...offsets), high = Math.max(rest, ...offsets);
+    const restingEnds = [0, dash];
+    for (let step = 0; step <= 400; step += 1) {
+      const shift = rest - (low + (high - low) * step / 400);
+      for (const end of restingEnds) {
+        const nearest = Math.min(...restingEnds.map(other => {
+          const wrapped = (((end + shift - other) % period) + period) % period;
+          return Math.min(wrapped, period - wrapped);
+        }));
+        const displacement = 2 * radius * Math.sin(Math.PI * nearest / length);
+        assert.ok(displacement <= 8, 'a dash end is ' + displacement.toFixed(2) + ' units from any resting end');
+      }
+    }
+    checked += 1;
+  }
+  assert.ok(checked > 0, 'no animated dashed ring was checked');
+});
