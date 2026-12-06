@@ -162,3 +162,17 @@ test('first-task draws its check in place and shows it whole at rest', () => {
     }
   }
 });
+
+// M2: the first-task check only dims while its strokes draw over it. It never goes under 0.35, so no part of it can
+// fade under 0.35 and come back within half a second, whatever the strokes do.
+test('first-task dims its check while the strokes draw, never under 0.35', () => {
+  const path = 'site/art/badges/first-task.svg';
+  const css = sheet(styles(read(path)));
+  const rule = css.rules.find(item => item.selectors.includes('#first-task-check'));
+  const [animation] = animations(rule.decls);
+  const frames = css.frames.filter(item => item.selectors[0].split(' ')[1] === animation.name);
+  const values = frames.flatMap(frame => frame.decls).filter(([key]) => /opacity/.test(key)).map(([, v]) => Number(v));
+  assert.ok(values.length > 0, 'the check has no opacity stops');
+  for (const value of values) assert.ok(value >= 0.35, 'the check fades to ' + value);
+  assert.ok(values.some(value => value < 1), 'the check never dims, so its drawing cannot be seen');
+});

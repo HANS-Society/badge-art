@@ -11,7 +11,7 @@
     #first-task-check { animation: first-task-clear 6s ease-in-out infinite; }
     @keyframes first-task-clear {
       0%, 34%, 52%, 100% { stroke-opacity: 1; }
-      37%, 50% { stroke-opacity: 0; }
+      37%, 50% { stroke-opacity: .4; }
     }
     .first-task-ink { animation: first-task-ink 6s ease-in-out infinite; }
     .first-task-ink-2 { animation-delay: .12s; }
