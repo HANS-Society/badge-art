@@ -76,3 +76,35 @@ for (const name of names) {
     assert.ok(accents <= 1, accents + ' filled glyph elements');
   });
 }
+
+// M2: the guardian's glint lights the crest in place; no glyph part slides along a path or moves away from rest.
+test('guardian glint travels no more than eight units from rest', () => {
+  const path = 'site/art/badges/guardian.svg';
+  const text = read(path);
+  const { elements } = parsed(path, text);
+  const glyph = byId(elements).get('glyph');
+  const css = sheet(styles(text));
+  let animated = 0;
+  for (const element of elements.filter(part => part === glyph || within(part, glyph))) {
+    const attrs = element.attributes;
+    const selectors = (attrs.get('class') ?? '').split(/\s+/).filter(Boolean).map(name => '.' + name);
+    if (attrs.has('id')) selectors.push('#' + attrs.get('id'));
+    const decls = css.rules.filter(rule => rule.selectors.some(selector => selectors.includes(selector)))
+      .flatMap(rule => rule.decls);
+    for (const animation of animations(decls)) {
+      animated += 1;
+      const frames = css.frames.filter(frame => frame.selectors[0].split(' ')[1] === animation.name);
+      assert.ok(frames.length > 0, 'no keyframes for ' + animation.name);
+      for (const [key, value] of frames.flatMap(frame => frame.decls)) {
+        assert.notEqual(key, 'transform', animation.name + ' moves the glyph with a transform');
+        assert.notEqual(key, 'offset-distance', animation.name + ' moves the glyph along a path');
+        if (key !== 'stroke-dashoffset') continue;
+        // A dash's ends move along the path by the change in offset, which bounds the distance they travel.
+        const rest = Number(attrs.get('stroke-dashoffset') ?? 0);
+        const travel = Math.abs(Number(value) - rest);
+        assert.ok(travel <= 8, animation.name + ' slides a dash ' + travel + ' units from rest');
+      }
+    }
+  }
+  assert.ok(animated > 0, 'the guardian glyph has no move');
+});
